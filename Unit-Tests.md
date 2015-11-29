@@ -9,21 +9,24 @@ The goals of the project are:
 Each reports server has SOAP end points available in Native or SharePoint mode. These endpoints are requested by the application based on settings provided in Settings.xml file. User (executing account) should have access permission to these services. The application requests web services which generate XML view of the report. The XML data is used in test cases provided by application settings. The file could be found on "Source Code" tab under the root project and named Settings.xml
 If settings are not correct or communication with server is broken, the application will write error in Error.log text file in the same folder and then generate exception.
 Here is application settings hierarchy: 
-* Settings
-** ReportServer
-*** Folder
-**** Report
-***** Params
-****** Param
-***** TestCases
-****** TestCase
-******* DrillDownReport
-******** Params
-********* Param
-***** LinkedReports
-****** LinkedReport
-******* Params
-******** Param
+> Settings
+>> ReportServer
+>>> Folder
+>>>> Report
+>>>>> Params
+>>>>>> Param
+
+>>>>> TestCases
+>>>>>> TestCase
+>>>>>>> DrillDownReport
+>>>>>>>> Params
+>>>>>>>>> Param
+
+>>>>> LinkedReports
+>>>>>> LinkedReport
+>>>>>>> Params
+>>>>>>>> Param
+
 Here is [xsd schema](https://github.com/banban/ssrs/blob/master/Reports.UnitTests/Settings.xsd)
 
 The functionality of test cases is defined by number of testing techniques implemented by application. In other words, testing algorithm should be able to estimate specific condition and return true or false. For example:
