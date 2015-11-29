@@ -7,7 +7,7 @@ The goals of the project are:
 
 *How it works*
 Each reports server has SOAP end points available in Native or SharePoint mode. These endpoints are requested by the application based on settings provided in Settings.xml file. User (executing account) should have access permission to these services. The application requests web services which generate XML view of the report. The XML data is used in test cases provided by application settings. The file could be found on "Source Code" tab under the root project and named Settings.xml
-If settings are not correct or communication with server is brocken, the application will write error in Error.log text file in the same folder and then generate excepton.
+If settings are not correct or communication with server is broken, the application will write error in Error.log text file in the same folder and then generate exception.
 Here is application settings hierarchy: 
 * Settings
 ** ReportServer
@@ -24,7 +24,7 @@ Here is application settings hierarchy:
 ****** LinkedReport
 ******* Params
 ******** Param
-Here is [xsd schema](Settings.xsd)
+Here is [xsd schema](https://github.com/banban/ssrs/blob/master/Reports.UnitTests/Settings.xsd)
 
 The functionality of test cases is defined by number of testing techniques implemented by application. In other words, testing algorithm should be able to estimate specific condition and return true or false. For example:
 * Check if this field is blank
@@ -48,7 +48,7 @@ It allows to create test scenatio with number of <LinkedReport> items.
 * </LinkedReports>
 
 Finally, new report is created in specific folder with new parameters (the highlighted check boxes with blank values are hidden from end user)
-![LinkedReportParameters.PNG](LinkedReportParameters.PNG)
+![LinkedReportParameters.PNG](https://github.com/banban/ssrs/blob/master/images/LinkedReportParameters.PNG)
 
 
 *How to set up*
@@ -68,7 +68,7 @@ Test case XML element  has *Assert* attribute which can have difeerent values:
 The next step is to define *Path* attribute. This attribute reflects XPath notation, i.e. each SSRS report has unique cell name (auto generated or assigned by developer). For example, in Sales Order Details report there are a number of lines of order. You can retrieve unit price of line with number 1 using the following Path value 
 {"//Detail[@LineNumber='1']/@UnitPrice"}
 Here is example of test result:
-![TestResult.png](TestResult.png)
+![TestResult.png](https://github.com/banban/ssrs/blob/master/images/TestResult.png)
 As you can see, 3 test cases passed successfully and one failed. The reason of this fail is child report has another date range criteria. This issue is described [url:here|http://andrewbutenko.wordpress.com/2009/08/04/reporting-services-2008-unit-testing/]
 
 
@@ -77,7 +77,7 @@ Each time when the executable runs it reads input file (Settings.xml) and genera
 * Settings.xsl
 * Settings.css
 The xml data is presented by browser in readable format like the following:
-![image:HTMLReport.png](HTMLReport.png)
+![image:HTMLReport.png](https://github.com/banban/ssrs/blob/master/images/HTMLReport.PNG)
 Also Settings.xsd file was included into solution to validate Settings.xml file. It could be handy when  Settings.xml is auto generated and must be checked before using.  It provides valuable for continuos integration process as well.
 
 
