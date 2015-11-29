@@ -39,16 +39,17 @@ The user can combine algorithms in settings file as testing scenarios.
 The number of testing algorithms is a key feature of the project. It is a subject to improve solution.
 Another typical task is deployment of linked reports with specific parameters. Some of the parameters should be hidden, some not but should have specific default values. The other parameters should be accurately inherited from master report. For that reason <LinkedReports> section was added as a part of <Report> element.
 It allows to create test scenatio with number of <LinkedReport> items. 
-> <LinkedReports>
->> 	 <LinkedReport Path="/AdventureWorks Sample Reports/Linked Reports/Bike Sales 2007" Description="Shows Product Line Report data with predefined parameters">
->>>	 	<Params>
->>>>			<Param Name="StartDate" DefaultValues="2007/01/31"  *Hide="True"*/>
->>>>			<Param Name="EndDate" DefaultValues="2007/03/01"  *Hide="True"*/>
->>>>			<Param Name="ProductCategory" DefaultValues="1" />
->>>>			<Param Name="ProductSubcategory" DefaultValues="1,2,3" />
->>>		</Params>
->>	</LinkedReport>
-> </LinkedReports>
+
+`<LinkedReports>`
+`<LinkedReport Path="/AdventureWorks Sample Reports/Linked Reports/Bike Sales 2007" Description="Shows Product Line Report data with predefined parameters">`
+`<Params>`
+`<Param Name="StartDate" DefaultValues="2007/01/31"  *Hide="True"*/>`
+`<Param Name="EndDate" DefaultValues="2007/03/01"  *Hide="True"*/>`
+`<Param Name="ProductCategory" DefaultValues="1" />`
+`<Param Name="ProductSubcategory" DefaultValues="1,2,3" />`
+`</Params>`
+`</LinkedReport>`
+`</LinkedReports>`
 
 Finally, new report is created in specific folder with new parameters (the highlighted check boxes with blank values are hidden from end user)
 ![LinkedReportParameters.PNG](https://github.com/banban/ssrs/blob/master/images/LinkedReportParameters.PNG)
@@ -71,7 +72,7 @@ The next step is to define *Path* attribute. This attribute reflects XPath notat
 {"//Detail[@LineNumber='1']/@UnitPrice"}
 Here is example of test result:
 ![TestResult.png](https://github.com/banban/ssrs/blob/master/images/TestResult.png)
-As you can see, 3 test cases passed successfully and one failed. The reason of this fail is child report has another date range criteria. This issue is described [url:here|http://andrewbutenko.wordpress.com/2009/08/04/reporting-services-2008-unit-testing/]
+As you can see, 3 test cases passed successfully and one failed. The reason of this fail is child report has another date range criteria. This issue is described [here](http://andrewbutenko.wordpress.com/2009/08/04/reporting-services-2008-unit-testing)
 
 ## How to present and validate test result
 Each time when the executable runs it reads input file (Settings.xml) and generates output file. By default, the output file named is "TestSuite yyyy-MM-dd hh-nn-ss.xml". It has the same structure as input file, but for each TestCase element it has additional attribute "Passed" with value True or False. That output file is a target of testing. Also output file has a refference to xsl file. It allows to open file in browser and transform xml data into html. For that reason 2 additional files are used:
