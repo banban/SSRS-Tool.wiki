@@ -3,17 +3,17 @@
 The executable reads input file and generates output file with Passed="True|False" attribute for each test case tag. The input and output files path could be passed through as arguments. If arguments are not defined it tries to read Settings.xml in the same folder and generate output file named as "TestSuite + timestamp.xml".
 Moreover, this application could be used to export reports in XML|CSV|IMAGE|PDF|EXCEL|WORD|HTML 4.0|MHTML formats. It allows to create custom subscription to cover the lack of data driven subscriptions in editions under Enterprise.
 
-[url:AdventureWorks Sample Reports 2008 R2](https://msftdbprodsamples.codeplex.com/releases/view/89245)  
+[AdventureWorks Sample Reports 2008 R2](https://msftdbprodsamples.codeplex.com/releases/view/89245)  
 The reports solution is used as test content. Here is reports landscape in that solution.
-![image:ReportsLandscape.png](https://github.com/banban/ssrs/blob/master/images/ReportsLandscape.PNG)
+![image:ReportsLandscape.png](https://github.com/banban/ssrs/blob/master/images/ReportsLandscape.png)
 
 These dependencies allow to check data across the reports. For example Territory Sales report allows to drill down to Order Details report
-![image:TerritorySales.png](https://github.com/banban/ssrs/blob/master/images/TerritorySales.PNG)
+![image:TerritorySales.png](https://github.com/banban/ssrs/blob/master/images/TerritorySales.png)
 So total amount could be compared accross parent and drill down reports
 [image:SalesOrder.png]
-![image:SalesOrder.png](https://github.com/banban/ssrs/blob/master/images/SalesOrder.PNG)
+![image:SalesOrder.png](https://github.com/banban/ssrs/blob/master/images/SalesOrder.png)
 
-![image:ReportsDrilldown.png](https://github.com/banban/ssrs/blob/master/images/ReportsDrilldown.PNG)
+![image:ReportsDrilldown.png](https://github.com/banban/ssrs/blob/master/images/ReportsDrilldown.png)
 Which creates great opportunities for unit testing covered by this project.
 
 Here is main steps:
