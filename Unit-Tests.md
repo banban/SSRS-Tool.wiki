@@ -43,8 +43,8 @@ It allows to create test scenatio with number of <LinkedReport> items.
 `<LinkedReports>`
 `<LinkedReport Path="/AdventureWorks Sample Reports/Linked Reports/Bike Sales 2007" Description="Shows Product Line Report data with predefined parameters">`
 `<Params>`
-`<Param Name="StartDate" DefaultValues="2007/01/31"  *Hide="True"*/>`
-`<Param Name="EndDate" DefaultValues="2007/03/01"  *Hide="True"*/>`
+`<Param Name="StartDate" DefaultValues="2007/01/31" Hide="True"/>`
+`<Param Name="EndDate" DefaultValues="2007/03/01" Hide="True"/>`
 `<Param Name="ProductCategory" DefaultValues="1" />`
 `<Param Name="ProductSubcategory" DefaultValues="1,2,3" />`
 `</Params>`
