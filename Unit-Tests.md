@@ -1,3 +1,27 @@
+## Project Description
+
+The executable reads input file and generates output file with Passed="True|False" attribute for each test case tag. The input and output files path could be passed through as arguments. If arguments are not defined it tries to read Settings.xml in the same folder and generate output file named as "TestSuite + timestamp.xml".
+Moreover, this application could be used to export reports in XML|CSV|IMAGE|PDF|EXCEL|WORD|HTML 4.0|MHTML formats. It allows to create custom subscription to cover the lack of data driven subscriptions in editions under Enterprise.
+
+[url:AdventureWorks Sample Reports 2008 R2](https://msftdbprodsamples.codeplex.com/releases/view/89245)  
+The reports solution is used as test content. Here is reports landscape in that solution.
+![image:ReportsLandscape.png](https://github.com/banban/ssrs/blob/master/images/ReportsLandscape.PNG)
+
+These dependencies allow to check data across the reports. For example Territory Sales report allows to drill down to Order Details report
+![image:TerritorySales.png](https://github.com/banban/ssrs/blob/master/images/TerritorySales.PNG)
+So total amount could be compared accross parent and drill down reports
+[image:SalesOrder.png]
+![image:SalesOrder.png](https://github.com/banban/ssrs/blob/master/images/SalesOrder.PNG)
+
+![image:ReportsDrilldown.png](https://github.com/banban/ssrs/blob/master/images/ReportsDrilldown.PNG)
+Which creates great opportunities for unit testing covered by this project.
+
+Here is main steps:
+* deploy reports to report server
+* change Settings.xml
+* run executable
+* open output file
+
 ## Introduction
 The goals of the project are:
 * understanding reports relationships and consistency rules 
@@ -5,7 +29,7 @@ The goals of the project are:
 * automate testing (functional, load and UI)
 * deliver enterprise edition features to lower editions (data driven subscriptions, linked reports deployment, cache warming) 
 
-## # How it works
+## How it works
 Each reports server has SOAP end points available in Native or SharePoint mode. These endpoints are requested by the application based on settings provided in Settings.xml file. User (executing account) should have access permission to these services. The application requests web services which generate XML view of the report. The XML data is used in test cases provided by application settings. The file could be found on "Source Code" tab under the root project and named Settings.xml
 If settings are not correct or communication with server is broken, the application will write error in Error.log text file in the same folder and then generate exception.
 Here is application settings hierarchy: 
