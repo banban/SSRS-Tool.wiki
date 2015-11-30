@@ -58,11 +58,11 @@ Finally, new report is created in specific folder with new parameters (the highl
 Each element has attributes (Mode, Path, Name, etc.) which would be setup before running the tests.
 ReportServer element attributes can have the following values:
 * Path="http://<ServerName>/<ReportServer_Instance>/"
-* Mode="*Native*|SharePoiunt"
-* ParameterLanguage="*en-us*|en-au|..." 
+* Mode="**Native**|SharePoint"
+* ParameterLanguage="**en-us**|en-au|..." 
 * UserName="@UserName" 
 * UserPassword="@UserPassword" 
-* HttpClientCredentialType="*Ntlm*|Windows"
+* HttpClientCredentialType="**Ntlm**|Windows"
 The Path attribute is requried, the other attributes are optional. Default values are  bold. If Report Server requries authentication UserName and UserPassword attributes values must be assigned. Otherwise (for current windows profile) remove the attributes or leave them as is (the program ignores @masked values). ParameterLanguage value is essential when you provide reports date parameter values. Report server tries to evaluate dates values MM/DD/YYYY (en-us) or DD/MM/YYYY (en-au) taking into account ParameterLanguage.
 Test case XML element  has *Assert* attribute which can have difeerent values:
 * _Check if this field is blank_ means Assert="*IsNotNull*"
